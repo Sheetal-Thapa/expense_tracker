@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ExpenseIQ — Login</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  
+  :root {
+    --ink: #0d0d0d;
+    --paper: #f5f0e8;
+    --accent: #e85d3a;
+    --gold: #c9a84c;
+    --muted: #8a8274;
+  }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--paper);
+    min-height: 100vh;
+    display: flex;
+    overflow: hidden;
+  }
+
+  .split-left {
+    flex: 1;
+    background: var(--ink);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 60px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .split-left::before {
+    content: '';
+    position: absolute;
+    width: 500px; height: 500px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(232,93,58,0.15) 0%, transparent 70%);
+    top: -100px; left: -100px;
+  }
+
+  .split-left::after {
+    content: '';
+    position: absolute;
+    width: 300px; height: 300px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(201,168,76,0.12) 0%, transparent 70%);
+    bottom: 50px; right: -50px;
+  }
+
+  .brand {
+    font-family: 'Syne', sans-serif;
+    font-size: 48px;
+    font-weight: 800;
+    color: #fff;
+    letter-spacing: -2px;
+    line-height: 1;
+    margin-bottom: 16px;
+  }
+
+  .brand span { color: var(--accent); }
+
+  .tagline {
+    font-size: 15px;
+    color: #666;
+    max-width: 300px;
+    line-height: 1.6;
+    margin-bottom: 60px;
+  }
+
+  .stats-row {
+    display: flex;
+    gap: 40px;
+  }
+
+  .stat { z-index: 1; }
+  .stat-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--gold);
+  }
+  .stat-label { font-size: 12px; color: #555; text-transform: uppercase; letter-spacing: 1px; }
+
+  .split-right {
+    width: 480px;
+    background: var(--paper);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 60px 50px;
+  }
+
+  .form-box { width: 100%; }
+
+  .form-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 8px;
+  }
+
+  .form-subtitle {
+    font-size: 14px;
+    color: var(--muted);
+    margin-bottom: 40px;
+  }
+
+  .form-subtitle a {
+    color: var(--accent);
+    text-decoration: none;
+    font-weight: 500;
+  }
+
+  .field { margin-bottom: 20px; }
+
+  label {
+    display: block;
+    font-size: 11px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--muted);
+    margin-bottom: 8px;
+  }
+
+  input {
+    width: 100%;
+    padding: 14px 16px;
+    border: 1.5px solid #ddd5c8;
+    border-radius: 8px;
+    background: #fff;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    color: var(--ink);
+    outline: none;
+    transition: border-color 0.2s;
+  }
+
+  input:focus { border-color: var(--accent); }
+
+  .btn-primary {
+    width: 100%;
+    padding: 15px;
+    background: var(--ink);
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    font-family: 'Syne', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    margin-top: 8px;
+    transition: background 0.2s, transform 0.1s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .btn-primary:hover { background: var(--accent); }
+  .btn-primary:active { transform: scale(0.99); }
+
+  .error-msg {
+    background: #fdecea;
+    color: #c0392b;
+    padding: 12px 16px;
+    border-radius: 8px;
+    font-size: 13px;
+    margin-bottom: 16px;
+    display: none;
+  }
+
+  .divider { height: 1px; background: #ddd5c8; margin: 28px 0; }
+
+  @media (max-width: 768px) {
+    .split-left { display: none; }
+    .split-right { width: 100%; padding: 40px 30px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="split-left">
+  <div class="brand">Expense<span>IQ</span></div>
+  <p class="tagline">Track every rupee. Understand your spending. Take control of your finances.</p>
+  <div class="stats-row">
+    <div class="stat">
+      <div class="stat-num">₹</div>
+      <div class="stat-label">Smart Tracking</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">6+</div>
+      <div class="stat-label">Categories</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">∞</div>
+      <div class="stat-label">Records</div>
+    </div>
+  </div>
+</div>
+
+<div class="split-right">
+  <div class="form-box">
+    <div class="form-title">Welcome back</div>
+    <p class="form-subtitle">No account? <a href="/register">Create one free</a></p>
+
+    <div class="error-msg" id="error-msg"></div>
+
+    <div class="field">
+      <label>Username</label>
+      <input type="text" id="username" placeholder="your_username" autocomplete="username">
+    </div>
+    <div class="field">
+      <label>Password</label>
+      <input type="password" id="password" placeholder="••••••••" autocomplete="current-password">
+    </div>
+
+    <button class="btn-primary" onclick="doLogin()">Sign In →</button>
+
+    <div class="divider"></div>
+    <p style="font-size:12px; color:var(--muted); text-align:center;">Your data is stored locally and never shared.</p>
+  </div>
+</div>
+
+<script>
+async function doLogin() {
+  const username = document.getElementById('username').value.trim();
+  const password = document.getElementById('password').value;
+  const errEl = document.getElementById('error-msg');
+  errEl.style.display = 'none';
+  if (!username || !password) { errEl.textContent = 'Please fill in all fields.'; errEl.style.display = 'block'; return; }
+  const res = await fetch('/login', { method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify({username, password}) });
+  const data = await res.json();
+  if (data.success) window.location = '/dashboard';
+  else { errEl.textContent = data.error; errEl.style.display = 'block'; }
+}
+document.addEventListener('keydown', e => { if (e.key === 'Enter') doLogin(); });
+</script>
+</body>
+</html>
